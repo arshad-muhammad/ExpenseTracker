@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <filter id="cotton-grain">
+    <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="2" seed="3" result="cloud"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="1" seed="11" result="fine"/>
+    <feColorMatrix in="cloud" type="matrix" values="0 0 0 0 0.72  0 0 0 0 0.67  0 0 0 0 0.60  0 0 0 0.035 0" result="warmCloud"/>
+    <feColorMatrix in="fine" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.50  0 0 0 0 0.44  0 0 0 0.03 0" result="warmFine"/>
+    <feMerge>
+      <feMergeNode in="warmCloud"/>
+      <feMergeNode in="warmFine"/>
+    </feMerge>
+  </filter>
+  <rect width="360" height="360" filter="url(#cotton-grain)"/>
+</svg>
